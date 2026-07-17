@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Conversation Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="chat-card" aria-label="AI chat interface">
+            <header class="chat-header">
+                <div>
+                    <h1>AI Conversation Assistant</h1>
+                    <p>Simple session-based chat powered by the existing FastAPI backend.</p>
+                </div>
+            </header>
+
+            <div class="session-row">
+                <label for="session-id">Session ID</label>
+                <input
+                    id="session-id"
+                    name="session-id"
+                    type="text"
+                    value="sahil"
+                    autocomplete="off"
+                >
+                <button id="clear-button" type="button" aria-label="Clear current conversation">
+                    Clear Chat
+                </button>
+            </div>
+
+            <section id="chat-messages" class="chat-messages" aria-live="polite" aria-label="Conversation messages">
+                <div class="empty-state" id="empty-state">
+                    Start a conversation by sending a message below.
+                </div>
+            </section>
+
+            <form id="chat-form" class="composer" aria-label="Send a message">
+                <label class="sr-only" for="message-input">Message</label>
+                <textarea
+                    id="message-input"
+                    name="message"
+                    placeholder="Type your message..."
+                    rows="3"
+                ></textarea>
+                <div class="composer-actions">
+                    <span id="status-text" class="status-text" aria-live="polite"></span>
+                    <button id="send-button" type="submit" aria-label="Send message">
+                        Send
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+    <script src="/static/script.js"></script>
+</body>
+</html>
